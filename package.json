@@ -10,6 +10,7 @@
     "build:network": "node scripts/build_network.mjs procureflow_procurement.hocon --manifest agent-manifest.json",
     "check:network": "node scripts/build_network.mjs procureflow_procurement.hocon --manifest agent-manifest.json --check",
     "test": "node --test \"tests/*.test.mjs\"",
-    "serve": "node scripts/serve_site.mjs . --port 8080"
+    "serve": "node scripts/serve_site.mjs . --port 8080",
+    "data:generate": "node src/data/generate_dataset.mjs"
   }
 }
