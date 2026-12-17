@@ -16,6 +16,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: generated-agentic-site
+          include-hidden-files: true
           path: |
             procureflow_procurement.network.json
             agent-mcp.json
