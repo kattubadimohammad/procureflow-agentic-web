@@ -13,4 +13,12 @@ jobs:
         with:
           node-version: 22
       - run: npm run build:network
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-agentic-site
+          path: |
+            procureflow_procurement.network.json
+            agent-mcp.json
+            .well-known/
+            bridge/
       - run: npm test
