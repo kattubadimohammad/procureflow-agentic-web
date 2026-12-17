@@ -13,6 +13,7 @@ jobs:
         with:
           node-version: 22
       - run: npm run build:network
+      - run: npm run check:network
       - uses: actions/upload-artifact@v4
         with:
           name: generated-agentic-site
