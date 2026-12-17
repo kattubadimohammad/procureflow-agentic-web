@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "procureflow_procurement"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
