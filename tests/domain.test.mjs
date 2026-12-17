@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {getSourcingBriefs,searchSuppliers,getSupplierEvidence,assessSupplierFit,SUPPLIERS} from "../src/domain/procurement.js";
+test("demo suppliers are explicitly synthetic",()=>{assert.ok(SUPPLIERS.length>=3);assert.ok(SUPPLIERS.every(s=>s.id.startsWith("SYN-")&&s.region.startsWith("Synthetic record")));});
+test("brief exposes evaluation criteria",()=>{const b=getSourcingBriefs();assert.equal(b[0].id,"BRF-001");assert.deepEqual(Object.keys(b[0].evaluationWeights),["capabilityMatch","evidenceCoverage","sustainabilityEvidence"]);});
+test("supplier search matches capabilities and omits evidence payload",()=>{const r=searchSuppliers("mono-material");assert.ok(r.length>=1);assert.ok(r.every(s=>!("evidence" in s)));});
+test("evidence includes a synthetic-data notice",()=>{const r=getSupplierEvidence("SYN-001");assert.match(r.dataNotice,/Synthetic/);assert.ok(r.evidence.length>0);});
+test("unknown supplier evidence is refused",()=>{assert.equal(getSupplierEvidence("NOT-REAL").ok,false);});
+test("fit calculation is deterministic and exposes gaps",()=>{const a=assessSupplierFit("BRF-001","SYN-001"),b=assessSupplierFit("BRF-001","SYN-001");assert.deepEqual(a,b);assert.ok(a.score>=0&&a.score<=100);assert.ok(Array.isArray(a.evidenceGaps));assert.match(a.interpretation,/not a verified supplier assessment/i);});
+test("unknown brief or supplier is refused",()=>{assert.equal(assessSupplierFit("NO-BRIEF","SYN-001").ok,false);assert.equal(assessSupplierFit("BRF-001","NO-SUPPLIER").ok,false);});

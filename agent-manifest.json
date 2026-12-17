@@ -1,0 +1,80 @@
+{
+  "brand": "ProcureFlow Agentic Web",
+  "networks": [
+    {
+      "name": "procureflow_procurement",
+      "front_man": "procurement_assistant",
+      "hocon": "./procureflow_procurement.network.json",
+      "description": "Explore sourcing briefs and screen synthetic supplier evidence with a browser-based procurement agent network.",
+      "tags": [
+        "procurement",
+        "sourcing",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "What sourcing briefs are available?",
+        "Find synthetic suppliers suitable for flexible barrier packaging.",
+        "Show the evidence record for supplier SYN-001.",
+        "Assess supplier SYN-001 against sourcing brief BRF-001."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Phase 1 allows local page actions only. External peer origins remain blocked until the independent Supplier Evidence Registry is implemented and explicitly allowlisted."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "procureflow_procurement",
+    "front_man": "procurement_assistant",
+    "available": false,
+    "reason": "Static browser bundle; no public MCP facade is configured in Phase 1."
+  },
+  "theme": {
+    "primary": "#173f35"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "procureflow_procurement",
+        "front_man": "procurement_assistant",
+        "aliases": [
+          "procureflow_procurement",
+          "procurement_assistant"
+        ],
+        "url": "procureflow_procurement"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_sourcing_briefs",
+      "search_suppliers",
+      "get_supplier_evidence",
+      "assess_supplier_fit"
+    ]
+  }
+}
