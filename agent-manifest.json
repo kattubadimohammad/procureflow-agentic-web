@@ -5,21 +5,14 @@
       "name": "procureflow_procurement",
       "front_man": "procurement_assistant",
       "hocon": "./procureflow_procurement.network.json",
-      "description": "Explore sourcing briefs, synthetic supplier evidence, RFQs, quotation comparisons and governance records with a browser-based procurement agent network.",
-      "tags": [
-        "procurement",
-        "sourcing",
-        "supplier-intelligence",
-        "open-agentic-web"
-      ],
+      "description": "Explore sourcing briefs, synthetic supplier evidence, RFQ quotations and governance records with a browser-based procurement agent network.",
+      "tags": ["procurement", "sourcing", "supplier-intelligence", "open-agentic-web"],
       "sample_queries": [
         "What sourcing briefs are available?",
         "Find synthetic suppliers suitable for flexible barrier packaging.",
-        "Show the evidence record for supplier SYN-001.",
-        "Assess supplier SYN-001 against sourcing brief BRF-001.",
+        "Screen five suppliers against a sourcing brief with evidence gaps and weighted scores.",
         "Show RFQs for sourcing brief BRF-001.",
-        "Compare quotations for RFQ RFQ-001.",
-        "Summarise governance events for supplier SYN-001."
+        "Compare quotations for RFQ RFQ-001."
       ]
     }
   ],
@@ -41,47 +34,18 @@
     "available": false,
     "reason": "This static browser prototype does not publish a public MCP facade."
   },
-  "theme": {
-    "primary": "#173f35"
-  },
+  "theme": {"primary": "#173f35"},
   "linking": {
     "protocol": "nsdeploy-link/v1",
-    "exports": [
-      {
-        "network": "procureflow_procurement",
-        "front_man": "procurement_assistant",
-        "aliases": [
-          "procureflow_procurement",
-          "procurement_assistant"
-        ],
-        "url": "procureflow_procurement"
-      }
-    ],
+    "exports": [{"network": "procureflow_procurement", "front_man": "procurement_assistant", "aliases": ["procureflow_procurement", "procurement_assistant"], "url": "procureflow_procurement"}],
     "imports": [],
-    "link_updates": {
-      "mode": "browser-local"
-    }
+    "link_updates": {"mode": "browser-local"}
   },
-  "deployment": {
-    "mode": "static",
-    "self_contained_runtime": true,
-    "browser_mock": false,
-    "direct_byok": true,
-    "direct_mcp_requires_cors": true,
-    "public_mcp_facade": false
-  },
+  "deployment": {"mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false},
   "actions": {
     "version": 1,
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
-    "agentTools": [
-      "get_sourcing_briefs",
-      "search_suppliers",
-      "get_supplier_evidence",
-      "assess_supplier_fit",
-      "get_rfqs",
-      "analyze_rfq_quotations",
-      "get_governance_summary"
-    ]
+    "agentTools": ["get_sourcing_briefs", "search_suppliers", "get_supplier_evidence", "assess_supplier_fit", "screen_suppliers_for_brief", "get_rfqs", "analyze_rfq_quotations", "get_governance_summary"]
   }
 }
