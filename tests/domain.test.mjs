@@ -15,3 +15,18 @@ test("unknown brief, supplier and RFQ IDs are refused",()=>{assert.equal(assessS
 test("RFQ list enriches each RFQ with exact quotation count and currencies",()=>{const rows=getRfqs().slice(0,5);assert.equal(rows.length,5);for(const r of rows){const quotes=DATASET.quotations.filter(q=>q.rfqId===r.id);assert.equal(r.quotationCount,quotes.length);assert.deepEqual(r.currencies,[...new Set(quotes.map(q=>q.currency))].sort());}});
 test("governance summary returns compact exact aggregates with reconciling category and status rows",()=>{const r=getGovernanceSummary();assert.equal(Object.values(r.categoryCounts).reduce((a,b)=>a+b,0),r.totalRecords);assert.equal(r.totalRecords,200);assert.equal(r.outstandingIssues,r.statusCounts.Open+r.statusCounts["Needs review"]);assert.deepEqual(r.categoryCounts,{"Certification expiry review":40,"Commercial variance review":38,"Evidence completeness":38,"Human approval checkpoint":45,"Supplier identity check":39});assert.deepEqual(r.statusCounts,{"Needs review":74,"Open":62,"Recorded":64});assert.deepEqual(r.categorySummary.reduce((a,x)=>(a[x.category]=x.count,a),{}),r.categoryCounts);assert.deepEqual(r.statusSummary.reduce((a,x)=>(a[x.status]=x.count,a),{}),r.statusCounts);assert.equal(r.summaryOnly,true);assert.equal("records" in r,false);});
 test("supplier evidence direct lookup works without brief or capability parameters",()=>{const r=getSupplierEvidence("SYN-0001");assert.equal(r.supplierId,"SYN-0001");assert.equal(r.evidence.length,5);assert.ok(r.evidence.every(e=>e.verificationStatus==="NOT_VERIFIED"));});
+
+import {screenAllSuppliersForBrief} from "../src/domain/procurement.js";
+test("full-catalogue screening assesses all 100 suppliers deterministically and ranks top five",()=>{
+ const a=screenAllSuppliersForBrief("BRF-001",5),b=screenAllSuppliersForBrief("BRF-001",5);
+ assert.deepEqual(a,b);
+ assert.equal(a.ok,true);
+ assert.equal(a.totalSuppliersScreened,100);
+ assert.equal(a.results.length,5);
+ assert.ok(a.results.every(x=>x.weightedFitScore>=0&&x.weightedFitScore<=100));
+ assert.deepEqual(a.results,[...a.results].sort((x,y)=>y.weightedFitScore-x.weightedFitScore||x.supplierId.localeCompare(y.supplierId)));
+ assert.ok(a.results.every(x=>x.evidenceVerificationStatus==="NOT_VERIFIED"&&x.evidenceTotal===5));
+ assert.ok(a.results.every(x=>x.weights.capabilityMatch+x.weights.evidenceCoverage+x.weights.commercialFit===100));
+ assert.match(a.notice,/not supplier approval/i);
+ assert.equal(screenAllSuppliersForBrief("UNKNOWN").ok,false);
+});
