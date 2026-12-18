@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {DATASET,SUPPLIERS,getSourcingBriefs,searchSuppliers,getSupplierEvidence,assessSupplierFit,screenSuppliersForBrief,getRfqs,analyzeRfq,getGovernanceSummary,validateDataset} from "../src/domain/procurement.js";
+import {DATASET,SUPPLIERS,getSourcingBriefs,searchSuppliers,getSupplierEvidence,assessSupplierFit,screenSuppliersForBrief,getRfqs,analyzeRfq,getGovernanceSummary,getGovernanceRecords,validateDataset} from "../src/domain/procurement.js";
 test("dataset record volumes",()=>{assert.equal(SUPPLIERS.length,100);assert.equal(getSourcingBriefs().length,10);assert.equal(DATASET.supplierEvidence.length,500);assert.equal(DATASET.rfqs.length,30);assert.equal(DATASET.quotations.length,150);assert.equal(DATASET.evaluations.length,100);assert.equal(DATASET.governanceRecords.length,200);});
 test("all IDs and foreign keys validate",()=>{const r=validateDataset();assert.equal(r.ok,true,JSON.stringify(r.checks));});
 test("search covers IDs, country, capability and material without embedding evidence",()=>{for(const q of ["SYN-0001",SUPPLIERS[0].country,SUPPLIERS[0].capabilities[0],SUPPLIERS[0].materials[0]]){const r=searchSuppliers(q);assert.ok(r.length,q);assert.ok(r.every(s=>!("evidence" in s)));}assert.equal(searchSuppliers(" ").length,0);});
@@ -29,4 +29,15 @@ test("full-catalogue screening assesses all 100 suppliers deterministically and 
  assert.ok(a.results.every(x=>x.weights.capabilityMatch+x.weights.evidenceCoverage+x.weights.commercialFit===100));
  assert.match(a.notice,/not supplier approval/i);
  assert.equal(screenAllSuppliersForBrief("UNKNOWN").ok,false);
+});
+
+test("governance review queue returns exact synthetic records with filters and pagination",()=>{
+ const all=getGovernanceRecords({status:"Outstanding",limit:200});
+ assert.equal(all.ok,true);assert.equal(all.totalMatching,136);assert.equal(all.records.length,50);
+ assert.ok(all.records.every(r=>(r.status==="Open"||r.status==="Needs review")&&r.recordType==="SYNTHETIC"&&r.supplierName));
+ const needs=getGovernanceRecords({status:"Needs review",limit:50});assert.equal(needs.totalMatching,74);assert.equal(needs.records.length,50);
+ const open=getGovernanceRecords({status:"Open",limit:50});assert.equal(open.totalMatching,62);
+ const page=getGovernanceRecords({status:"Outstanding",limit:20,offset:20});assert.equal(page.records.length,20);assert.equal(page.offset,20);assert.equal(new Set(page.records.map(r=>r.id)).size,20);
+ const category=getGovernanceRecords({status:"Outstanding",control:"Certification expiry review",limit:50});assert.ok(category.records.every(r=>r.control==="Certification expiry review"&&r.status!=="Recorded"));
+ assert.equal(getGovernanceRecords({status:"Unknown"}).ok,false);
 });
