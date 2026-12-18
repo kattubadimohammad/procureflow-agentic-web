@@ -5,17 +5,21 @@
       "name": "procureflow_procurement",
       "front_man": "procurement_assistant",
       "hocon": "./procureflow_procurement.network.json",
-      "description": "Explore sourcing briefs and screen synthetic supplier evidence with a browser-based procurement agent network.",
+      "description": "Explore sourcing briefs, synthetic supplier evidence, RFQs, quotation comparisons and governance records with a browser-based procurement agent network.",
       "tags": [
         "procurement",
         "sourcing",
+        "supplier-intelligence",
         "open-agentic-web"
       ],
       "sample_queries": [
         "What sourcing briefs are available?",
         "Find synthetic suppliers suitable for flexible barrier packaging.",
         "Show the evidence record for supplier SYN-001.",
-        "Assess supplier SYN-001 against sourcing brief BRF-001."
+        "Assess supplier SYN-001 against sourcing brief BRF-001.",
+        "Show RFQs for sourcing brief BRF-001.",
+        "Compare quotations for RFQ RFQ-001.",
+        "Summarise governance events for supplier SYN-001."
       ]
     }
   ],
@@ -28,14 +32,14 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Phase 1 allows local page actions only. External peer origins remain blocked until the independent Supplier Evidence Registry is implemented and explicitly allowlisted."
+    "note": "Local read-only site actions only. External peer origins remain blocked unless a future version explicitly enables them with visitor consent and origin checks."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
     "network": "procureflow_procurement",
     "front_man": "procurement_assistant",
     "available": false,
-    "reason": "Static browser bundle; no public MCP facade is configured in Phase 1."
+    "reason": "This static browser prototype does not publish a public MCP facade."
   },
   "theme": {
     "primary": "#173f35"
@@ -74,7 +78,10 @@
       "get_sourcing_briefs",
       "search_suppliers",
       "get_supplier_evidence",
-      "assess_supplier_fit"
+      "assess_supplier_fit",
+      "get_rfqs",
+      "analyze_rfq_quotations",
+      "get_governance_summary"
     ]
   }
 }
