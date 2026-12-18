@@ -41,3 +41,18 @@ test("governance review queue returns exact synthetic records with filters and p
  const category=getGovernanceRecords({status:"Outstanding",control:"Certification expiry review",limit:50});assert.ok(category.records.every(r=>r.control==="Certification expiry review"&&r.status!=="Recorded"));
  assert.equal(getGovernanceRecords({status:"Unknown"}).ok,false);
 });
+
+test("RFQ analysis covers each quotation and preserves currency boundaries",()=>{
+ const rows=getRfqs();assert.equal(rows.length,30);
+ let total=0;
+ for(const row of rows){const result=analyzeRfq(row.id);assert.equal(result.rfq.id,row.id);assert.equal(result.quoteCount,row.quotationCount);total+=result.quoteCount;
+  for(const group of result.currencyGroups){assert.ok(group.quotes.every(q=>q.unitPrice>=0));assert.deepEqual(group.quotes,[...group.quotes].sort((a,b)=>a.unitPrice-b.unitPrice));assert.ok(group.quotes.every(q=>q.supplierName&&q.supplierId));}
+ }
+ assert.equal(total,150);assert.equal(analyzeRfq("UNKNOWN").ok,false);
+});
+test("RFQ analysis never mixes currencies and reports transparent commercial terms",()=>{
+ const row=getRfqs()[0],result=analyzeRfq(row.id);
+ assert.equal(result.quoteCount,DATASET.quotations.filter(q=>q.rfqId===row.id).length);
+ for(const group of result.currencyGroups){assert.ok(group.quotes.every(q=>DATASET.quotations.find(x=>x.id===q.quotationId)?.currency===group.currency));for(const q of group.quotes){assert.ok(Number.isFinite(q.leadTimeDays));assert.ok(Number.isFinite(q.paymentTermsDays));assert.equal(typeof q.freightIncluded,"boolean");}}
+ assert.match(result.analysisNotes.join(" "),/no foreign-exchange conversion/i);
+});
