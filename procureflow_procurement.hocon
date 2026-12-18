@@ -1,7 +1,7 @@
 {
   "metadata": {
     "description": "A browser-based procurement assistant for sourcing briefs, synthetic supplier screening, RFQ quotation analysis and governance summaries.",
-    ""sample_queries": [
+    "sample_queries": [
       "List sourcing briefs.",
       "Assess supplier SYN-0001 against BRF-001.",
       "Screen food-contact packaging suppliers for BRF-001.",
