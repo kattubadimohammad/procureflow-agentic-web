@@ -1,7 +1,7 @@
 import {runLocalAssistantQuery} from "./src/domain/local-assistant.js";
 import {getSourcingBriefs,searchSuppliers,getSupplierEvidence,assessSupplierFit,screenSuppliersForBrief,getRfqs,analyzeRfq,getGovernanceSummary,getGovernanceRecords,validateDataset,getDatasetSummary,screenAllSuppliersForBrief,SUPPLIERS,DATASET} from "./src/domain/procurement.js";
 export class App{
- static page={getSourcingBriefs,searchSuppliers,getSupplierEvidence,assessSupplierFit,screenSuppliersForBrief,getRfqs,analyzeRfq,getGovernanceSummary,validateDataset,getDatasetSummary,supplierIds:()=>SUPPLIERS.map(s=>s.id),briefIds:()=>getSourcingBriefs().map(b=>b.id),rfqIds:()=>DATASET.rfqs.map(r=>r.id)};
+ static page={getSourcingBriefs,searchSuppliers,getSupplierEvidence,assessSupplierFit,screenSuppliersForBrief,getRfqs,analyzeRfq,getGovernanceSummary,validateDataset,getDatasetSummary,screenAllSuppliersForBrief,supplierIds:()=>SUPPLIERS.map(s=>s.id),briefIds:()=>getSourcingBriefs().map(b=>b.id),rfqIds:()=>DATASET.rfqs.map(r=>r.id)};
  static pageSize=20;
  static rfqPage=0;
  static renderBriefs(){const t=document.querySelector("#brief-list");t.replaceChildren();for(const b of getSourcingBriefs()){const c=document.createElement("article");c.className="brief-card";const h=document.createElement("h3");h.textContent=b.title;const m=document.createElement("p");m.textContent=b.category+" · "+b.status;const n=document.createElement("p");n.textContent="Requirements: "+b.requirements.join(" · ");const w=document.createElement("p");w.className="muted";w.textContent="Weights: capability "+b.evaluationWeights.capabilityMatch+"% · evidence "+b.evaluationWeights.evidenceCoverage+"% · commercial "+b.evaluationWeights.commercialFit+"%";c.append(h,m,n,w);t.append(c);}}
