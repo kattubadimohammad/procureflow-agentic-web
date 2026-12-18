@@ -25,3 +25,37 @@ export function getRfqs(briefId){const rows=briefId?dataset.rfqs.filter(r=>r.bri
 export function analyzeRfq(id){const rfq=byId(dataset.rfqs,id);if(!rfq)return {ok:false,reason:"RFQ ID was not found."};const quotes=dataset.quotations.filter(q=>q.rfqId===id),currencies=[...new Set(quotes.map(q=>q.currency))];const currencyGroups=currencies.map(currency=>{const group=quotes.filter(q=>q.currency===currency).sort((a,b)=>a.unitPrice-b.unitPrice),n=group.length,median=n%2?group[(n-1)/2].unitPrice:(group[n/2-1].unitPrice+group[n/2].unitPrice)/2;return {currency,quoteCount:n,medianUnitPrice:Number(median.toFixed(2)),quotes:group.map(q=>({quotationId:q.id,supplierId:q.supplierId,supplierName:byId(SUPPLIERS,q.supplierId)?.name,unitPrice:q.unitPrice,paymentTermsDays:q.paymentTermsDays,leadTimeDays:q.leadTimeDays,freightIncluded:q.freightIncluded,validityDays:q.validityDays}))};});return {rfq:clone(rfq),quoteCount:quotes.length,currencyGroups,analysisNotes:["Prices are compared only within the same currency; no foreign-exchange conversion is performed.","Lowest price is not automatically the best offer. Review scope, freight, payment terms, lead time and validity.","All quotations and commercial terms are synthetic and require human review."]};}
 export function getGovernanceSummary(id){if(id&&!byId(SUPPLIERS,id))return {ok:false,reason:"Supplier ID was not found."};const records=dataset.governanceRecords.filter(g=>!id||g.supplierId===id);const tally=field=>Object.fromEntries([...new Set(records.map(r=>r[field]))].sort().map(value=>[value,records.filter(r=>r[field]===value).length]));const statusCounts=tally("status"),categoryCounts=tally("control");const statusSummary=Object.entries(statusCounts).map(([status,count])=>({status,count}));const categorySummary=Object.entries(categoryCounts).map(([category,count])=>({category,count}));const outstandingIssues=(statusCounts["Open"]||0)+(statusCounts["Needs review"]||0);return {supplierId:id||null,totalRecords:records.length,statusCounts,categoryCounts,statusSummary,categorySummary,outstandingIssues,summaryOnly:true,notice:"Synthetic governance events only. These exact aggregate counts are calculated directly from the dataset. They are not actual findings, approvals or completed controls."};}
 export function validateDataset(){const unique=a=>new Set(a.map(x=>x.id)).size===a.length,si=new Set(SUPPLIERS.map(x=>x.id)),bi=new Set(SOURCING_BRIEFS.map(x=>x.id)),ri=new Set(dataset.rfqs.map(x=>x.id));const checks={uniqueIds:[SOURCING_BRIEFS,SUPPLIERS,dataset.supplierEvidence,dataset.rfqs,dataset.quotations,dataset.evaluations,dataset.governanceRecords].every(unique),allRecordsSynthetic:Object.entries(dataset).filter(([,v])=>Array.isArray(v)).every(([,a])=>a.every(x=>x.recordType==="SYNTHETIC")),evidenceSupplierReferences:dataset.supplierEvidence.every(x=>si.has(x.supplierId)),rfqBriefReferences:dataset.rfqs.every(x=>bi.has(x.briefId)),quotationReferences:dataset.quotations.every(x=>ri.has(x.rfqId)&&si.has(x.supplierId)),evaluationReferences:dataset.evaluations.every(x=>bi.has(x.briefId)&&si.has(x.supplierId)),governanceSupplierReferences:dataset.governanceRecords.every(x=>si.has(x.supplierId))};return {ok:Object.values(checks).every(Boolean),checks,counts:getDatasetSummary()};}
+/**
+ * Screen the complete synthetic supplier catalogue without an LLM or network call.
+ * Returns the complete screened count and a deterministic top-N ranking.
+ */
+export function screenAllSuppliersForBrief(briefId, limit=5){
+ const b=byId(SOURCING_BRIEFS,briefId);
+ if(!b)return {ok:false,reason:"Sourcing brief ID was not found."};
+ const topN=Math.max(1,Math.min(Number(limit)||5,20));
+ const results=SUPPLIERS.map(s=>{
+  const fit=assessSupplierFit(briefId,s.id);
+  const evidence=dataset.supplierEvidence.filter(e=>e.supplierId===s.id);
+  return {
+   supplierId:s.id,supplierName:s.name,country:s.country,region:s.region,
+   capabilities:clone(s.capabilities),
+   capabilityMatch:fit.components.capabilityMatch.score,
+   matchedRequirements:clone(fit.components.capabilityMatch.matchedRequirements),
+   missingCapabilities:fit.components.capabilityMatch.allRequirements.filter(r=>!fit.components.capabilityMatch.matchedRequirements.includes(r)),
+   evidenceCoverage:fit.components.evidenceCoverage.score,
+   evidenceProvided:fit.components.evidenceCoverage.provided,
+   evidenceTotal:fit.components.evidenceCoverage.total,
+   evidenceVerificationStatus:"NOT_VERIFIED",
+   evidenceGaps:clone(fit.evidenceGaps),
+   commercialFit:fit.components.commercialFit.score,
+   weightedFitScore:fit.score,
+   weights:clone(b.evaluationWeights)
+  };
+ }).sort((a,b)=>b.weightedFitScore-a.weightedFitScore||a.supplierId.localeCompare(b.supplierId));
+ return {
+  ok:true,brief:{id:b.id,title:b.title,requirements:clone(b.requirements),weights:clone(b.evaluationWeights)},
+  totalSuppliersScreened:results.length,rankingMethod:"Weighted fit score descending; supplier ID ascending breaks ties.",
+  results:results.slice(0,topN),methodology:"Every supplier in the synthetic catalogue is assessed using the same deterministic function. Capability match = matched requirements / total requirements. Evidence coverage = provided evidence records / all evidence records; all evidence remains NOT_VERIFIED. Commercial fit averages relative min-max scores for capacity (higher is better), MOQ (lower is better) and lead time (lower is better). Weighted fit applies the sourcing brief's configured component weights.",
+  notice:"All suppliers, evidence and scores are synthetic and illustrative. Screening is not supplier approval, due diligence, certification validation or an award recommendation."
+ };
+}
