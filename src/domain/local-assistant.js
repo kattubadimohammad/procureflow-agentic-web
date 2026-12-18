@@ -44,7 +44,7 @@ export function runLocalAssistantQuery(input) {
       `${item.id} — ${item.title} | ${item.category} | ${item.status} | Requirements: ${item.requirements.join(", ")} | Weights: capability ${item.evaluationWeights.capabilityMatch}%, evidence ${item.evaluationWeights.evidenceCoverage}%, commercial ${item.evaluationWeights.commercialFit}%`;
     if (!selected.length) {
       blocks.push(block("Sourcing briefs", ["No matching brief ID was found in the synthetic catalogue."]));
-    } else if (briefIds.length && /\\ball\\b/.test(lower)) {
+    } else if (briefIds.length && /\ball\b/.test(lower)) {
       blocks.push(block("All sourcing briefs", all.map(formatBrief)));
       blocks.push(block("Requested sourcing brief detail", selected.map(formatBrief)));
     } else {
