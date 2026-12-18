@@ -50,7 +50,7 @@ export class App{
  static renderLocalAssistant(){
  const form=document.querySelector("#local-assistant-form"),input=document.querySelector("#local-assistant-query"),out=document.querySelector("#local-assistant-results");
  if(!form||!input||!out)return;
- const render=(query)=>{const result=runLocalAssistantQuery(query);out.replaceChildren();const notice=document.createElement("p");notice.className="local-mode-notice";notice.textContent=result.notice||result.notice===null?"":result.notice;out.append(notice);
+ const render=(query)=>{const result=runLocalAssistantQuery(query);out.replaceChildren();const notice=document.createElement("p");notice.className="local-mode-notice";notice.textContent=result.notice||"";out.append(notice);
  for(const item of result.blocks){const section=document.createElement("section");section.className="local-result-block";const heading=document.createElement("h3");heading.textContent=item.title;const list=document.createElement("ul");for(const line of item.lines){const li=document.createElement("li");li.textContent=line;list.append(li);}section.append(heading,list);out.append(section);}
  if(!result.ok){out.setAttribute("data-state","empty");}else{out.setAttribute("data-state","complete");}
  };
