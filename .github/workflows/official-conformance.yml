@@ -1,0 +1,39 @@
+name: Official Cognizant conformance
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/official-conformance.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out this project
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Check out the official Cognizant conformance checker
+        uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          path: official-agentic-web
+
+      - name: Run official Stage 1 conformance check
+        env:
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          node official-agentic-web/conformance/check_site.mjs https://kattubadimohammad.github.io/procureflow-agentic-web/ --json
