@@ -10,9 +10,10 @@
       "sample_queries": [
         "What sourcing briefs are available?",
         "Find synthetic suppliers suitable for flexible barrier packaging.",
-        "Screen five suppliers against a sourcing brief with evidence gaps and weighted scores.",
+        "Screen five food-contact packaging suppliers against sourcing brief BRF-001 and return scores and evidence gaps.",
         "Show RFQs for sourcing brief BRF-001.",
-        "Compare quotations for RFQ RFQ-001."
+        "Compare quotations for RFQ RFQ-001.",
+        "Summarise governance events for supplier SYN-001."
       ]
     }
   ],
