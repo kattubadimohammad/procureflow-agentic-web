@@ -3,5 +3,5 @@
   "network": "procureflow_procurement",
   "front_man": "procurement_assistant",
   "available": false,
-  "reason": "Static browser bundle; no public MCP facade is configured in Phase 1."
+  "reason": "This static browser prototype does not publish a public MCP facade."
 }
