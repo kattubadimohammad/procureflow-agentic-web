@@ -22,9 +22,12 @@ jobs:
         with:
           node-version: 22
 
-      - name: Set up Chrome
-        id: chrome
-        uses: browser-actions/setup-chrome@v1
+      - name: Install Google Chrome with its Linux sandbox profile
+        run: |
+          wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get update
+          sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
+          google-chrome-stable --version
 
       - name: Check out the official Cognizant conformance checker
         uses: actions/checkout@v4
@@ -34,6 +37,6 @@ jobs:
 
       - name: Run official Stage 1 conformance check
         env:
-          CHROME: ${{ steps.chrome.outputs.chrome-path }}
+          CHROME: /usr/bin/google-chrome-stable
         run: |
           node official-agentic-web/conformance/check_site.mjs https://kattubadimohammad.github.io/procureflow-agentic-web/ --json
