@@ -220,8 +220,21 @@ export class OtariConnect {
     if (state !== pending.state) {
       return OtariConnect.failure("the reply did not match the sign-in this tab started");
     }
-    if (issuer !== OtariConnect.ISSUER) {
-      return OtariConnect.failure("the reply did not come from otari.ai");
+    let issuerOrigin = "";
+    try {
+      issuerOrigin = new URL(issuer).origin;
+    } catch {
+      issuerOrigin = "";
+    }
+    // Otari's consent UI may return either the canonical site issuer or its dashboard
+    // origin. Compare normalized origins so a trailing slash does not cause a false
+    // rejection, while still rejecting unrelated issuers.
+    const trustedIssuers = new Set([
+      new URL(OtariConnect.ISSUER).origin,
+      "https://dashboard.otari.ai",
+    ]);
+    if (!trustedIssuers.has(issuerOrigin)) {
+      return OtariConnect.failure("the reply did not come from a trusted Otari issuer");
     }
     if (expired) return OtariConnect.failure("it took more than 30 minutes");
     let key = "";
