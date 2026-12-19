@@ -231,6 +231,7 @@ export class OtariConnect {
     // rejection, while still rejecting unrelated issuers.
     const trustedIssuers = new Set([
       new URL(OtariConnect.ISSUER).origin,
+      "https://api.otari.ai",
       "https://dashboard.otari.ai",
     ]);
     if (!trustedIssuers.has(issuerOrigin)) {
