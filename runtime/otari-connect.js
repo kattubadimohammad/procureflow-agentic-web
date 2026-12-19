@@ -37,12 +37,12 @@ export class OtariConnect {
   /**
    * The page that starts the sign-in. It sends the visitor on to otari.ai's consent screen.
    */
-  static AUTHORIZE_URL = "https://otari.ai/api/v1/oauth/apps/authorize";
+  static AUTHORIZE_URL = "https://api.otari.ai/api/v1/oauth/apps/authorize";
 
   /**
    * The endpoint that swaps the one-time code for a key.
    */
-  static TOKEN_URL = "https://otari.ai/api/v1/oauth/apps/token";
+  static TOKEN_URL = "https://api.otari.ai/api/v1/oauth/apps/token";
 
   /**
    * otari.ai's OpenAI-compatible API, where a key from its US region is used.
@@ -67,13 +67,13 @@ export class OtariConnect {
   /**
    * The model a connected setup uses. The visitor can pick another one in the panel.
    */
-  static MODEL = "alibaba/qwen3.8-flash";
+  static MODEL = "google/gemini-3.5-flash-lite";
 
   /**
    * The spending limit, in US dollars, the consent screen suggests for the key. The
    * visitor can change it or remove it there.
    */
-  static SUGGESTED_LIMIT = "5";
+  static SUGGESTED_LIMIT = "0.01";
 
   /**
    * How long the consent screen suggests the key lives. The visitor can change it there.
