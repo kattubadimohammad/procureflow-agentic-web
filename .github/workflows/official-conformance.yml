@@ -39,5 +39,6 @@ jobs:
       - name: Run official Stage 1 conformance check
         env:
           CHROME: /usr/bin/google-chrome-stable
+          CONFORMANCE_OTARI_API_KEY: ${{ secrets.CONFORMANCE_OTARI_API_KEY }}
         run: |
           node official-agentic-web/conformance/check_site.mjs https://kattubadimohammad.github.io/procureflow-agentic-web/ --json
