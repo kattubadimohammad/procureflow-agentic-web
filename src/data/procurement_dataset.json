@@ -190,7 +190,7 @@
       "id": "SYN-0001",
       "name": "Northstar Packaging 001",
       "country": "Poland",
-      "region": "South Asia",
+      "region": "Europe",
       "categories": [
         "Protective packaging",
         "Corrugated packaging"
@@ -236,7 +236,7 @@
       "id": "SYN-0003",
       "name": "Atlas Packaging 003",
       "country": "Türkiye",
-      "region": "South Asia",
+      "region": "Europe",
       "categories": [
         "Protective packaging",
         "Flexible packaging"
@@ -260,7 +260,7 @@
       "id": "SYN-0004",
       "name": "BluePeak Industries 004",
       "country": "Mexico",
-      "region": "Europe",
+      "region": "North America",
       "categories": [
         "Labels"
       ],
@@ -283,7 +283,7 @@
       "id": "SYN-0005",
       "name": "Apex Materials 005",
       "country": "Mexico",
-      "region": "Southeast Asia",
+      "region": "North America",
       "categories": [
         "Protective packaging",
         "Labels"
@@ -306,7 +306,7 @@
       "id": "SYN-0006",
       "name": "Vertex Industries 006",
       "country": "Mexico",
-      "region": "South Asia",
+      "region": "North America",
       "categories": [
         "Industrial components",
         "Protective packaging"
@@ -330,7 +330,7 @@
       "id": "SYN-0007",
       "name": "Pioneer Materials 007",
       "country": "United States",
-      "region": "Southeast Asia",
+      "region": "North America",
       "categories": [
         "Corrugated packaging",
         "Resins"
@@ -353,7 +353,7 @@
       "id": "SYN-0008",
       "name": "BluePeak Manufacturing 008",
       "country": "Mexico",
-      "region": "Southeast Asia",
+      "region": "North America",
       "categories": [
         "Labels",
         "Resins"
@@ -377,7 +377,7 @@
       "id": "SYN-0009",
       "name": "Vertex Manufacturing 009",
       "country": "Thailand",
-      "region": "Europe",
+      "region": "Southeast Asia",
       "categories": [
         "Protective packaging",
         "Corrugated packaging"
@@ -400,7 +400,7 @@
       "id": "SYN-0010",
       "name": "Silverline Industries 010",
       "country": "Malaysia",
-      "region": "North America",
+      "region": "Southeast Asia",
       "categories": [
         "Corrugated packaging",
         "Industrial components"
@@ -424,7 +424,7 @@
       "id": "SYN-0011",
       "name": "Atlas Flexible Works 011",
       "country": "Thailand",
-      "region": "South Asia",
+      "region": "Southeast Asia",
       "categories": [
         "Protective packaging"
       ],
@@ -470,7 +470,7 @@
       "id": "SYN-0013",
       "name": "Summit Materials 013",
       "country": "Türkiye",
-      "region": "Southeast Asia",
+      "region": "Europe",
       "categories": [
         "Labels",
         "Industrial components"
@@ -516,7 +516,7 @@
       "id": "SYN-0015",
       "name": "Pioneer Packaging 015",
       "country": "Indonesia",
-      "region": "Europe",
+      "region": "Southeast Asia",
       "categories": [
         "Protective packaging",
         "Corrugated packaging"
@@ -538,7 +538,7 @@
       "id": "SYN-0016",
       "name": "Northstar Flexible Works 016",
       "country": "Vietnam",
-      "region": "North America",
+      "region": "Southeast Asia",
       "categories": [
         "Labels",
         "Industrial components"
@@ -562,7 +562,7 @@
       "id": "SYN-0017",
       "name": "Silverline Industries 017",
       "country": "Vietnam",
-      "region": "North America",
+      "region": "Southeast Asia",
       "categories": [
         "Industrial components",
         "Flexible packaging"
@@ -586,7 +586,7 @@
       "id": "SYN-0018",
       "name": "Pioneer Manufacturing 018",
       "country": "Poland",
-      "region": "Southeast Asia",
+      "region": "Europe",
       "categories": [
         "Corrugated packaging",
         "Industrial components"
@@ -610,7 +610,7 @@
       "id": "SYN-0019",
       "name": "BluePeak Industries 019",
       "country": "United States",
-      "region": "Southeast Asia",
+      "region": "North America",
       "categories": [
         "Resins",
         "Flexible packaging"
@@ -634,7 +634,7 @@
       "id": "SYN-0020",
       "name": "Vertex Packaging 020",
       "country": "United States",
-      "region": "South Asia",
+      "region": "North America",
       "categories": [
         "Labels",
         "Industrial components"
@@ -682,7 +682,7 @@
       "id": "SYN-0022",
       "name": "Silverline Industries 022",
       "country": "Mexico",
-      "region": "South Asia",
+      "region": "North America",
       "categories": [
         "Protective packaging",
         "Flexible packaging"
@@ -704,7 +704,7 @@
       "id": "SYN-0023",
       "name": "Northstar Manufacturing 023",
       "country": "Indonesia",
-      "region": "Europe",
+      "region": "Southeast Asia",
       "categories": [
         "Labels",
         "Industrial components"
@@ -727,7 +727,7 @@
       "id": "SYN-0024",
       "name": "Evergreen Solutions 024",
       "country": "India",
-      "region": "North America",
+      "region": "South Asia",
       "categories": [
         "Resins",
         "Industrial components"
@@ -750,7 +750,7 @@
       "id": "SYN-0025",
       "name": "Vertex Solutions 025",
       "country": "Malaysia",
-      "region": "South Asia",
+      "region": "Southeast Asia",
       "categories": [
         "Labels",
         "Corrugated packaging"
@@ -773,7 +773,7 @@
       "id": "SYN-0026",
       "name": "Vertex Solutions 026",
       "country": "Poland",
-      "region": "North America",
+      "region": "Europe",
       "categories": [
         "Labels"
       ],
@@ -796,7 +796,7 @@
       "id": "SYN-0027",
       "name": "Apex Materials 027",
       "country": "India",
-      "region": "Southeast Asia",
+      "region": "South Asia",
       "categories": [
         "Flexible packaging",
         "Resins"
@@ -843,7 +843,7 @@
       "id": "SYN-0029",
       "name": "Silverline Solutions 029",
       "country": "Thailand",
-      "region": "Europe",
+      "region": "Southeast Asia",
       "categories": [
         "Flexible packaging"
       ],
@@ -865,7 +865,7 @@
       "id": "SYN-0030",
       "name": "Pioneer Flexible Works 030",
       "country": "Türkiye",
-      "region": "South Asia",
+      "region": "Europe",
       "categories": [
         "Labels",
         "Resins"
@@ -888,7 +888,7 @@
       "id": "SYN-0031",
       "name": "Atlas Industries 031",
       "country": "United States",
-      "region": "South Asia",
+      "region": "North America",
       "categories": [
         "Flexible packaging",
         "Labels"
@@ -912,7 +912,7 @@
       "id": "SYN-0032",
       "name": "Evergreen Industries 032",
       "country": "Türkiye",
-      "region": "Southeast Asia",
+      "region": "Europe",
       "categories": [
         "Industrial components",
         "Protective packaging"
@@ -936,7 +936,7 @@
       "id": "SYN-0033",
       "name": "BluePeak Materials 033",
       "country": "Thailand",
-      "region": "Europe",
+      "region": "Southeast Asia",
       "categories": [
         "Labels",
         "Corrugated packaging"
@@ -960,7 +960,7 @@
       "id": "SYN-0034",
       "name": "Summit Materials 034",
       "country": "Vietnam",
-      "region": "South Asia",
+      "region": "Southeast Asia",
       "categories": [
         "Labels",
         "Corrugated packaging"
@@ -1007,7 +1007,7 @@
       "id": "SYN-0036",
       "name": "Northstar Packaging 036",
       "country": "Malaysia",
-      "region": "South Asia",
+      "region": "Southeast Asia",
       "categories": [
         "Protective packaging",
         "Flexible packaging"
@@ -1054,7 +1054,7 @@
       "id": "SYN-0038",
       "name": "Cedar Materials 038",
       "country": "Poland",
-      "region": "Southeast Asia",
+      "region": "Europe",
       "categories": [
         "Labels",
         "Industrial components"
@@ -1078,7 +1078,7 @@
       "id": "SYN-0039",
       "name": "Vertex Solutions 039",
       "country": "Thailand",
-      "region": "Europe",
+      "region": "Southeast Asia",
       "categories": [
         "Resins",
         "Flexible packaging"
@@ -1102,7 +1102,7 @@
       "id": "SYN-0040",
       "name": "Vertex Industries 040",
       "country": "Mexico",
-      "region": "Southeast Asia",
+      "region": "North America",
       "categories": [
         "Corrugated packaging",
         "Industrial components"
@@ -1126,7 +1126,7 @@
       "id": "SYN-0041",
       "name": "BluePeak Packaging 041",
       "country": "India",
-      "region": "Southeast Asia",
+      "region": "South Asia",
       "categories": [
         "Flexible packaging",
         "Industrial components"
@@ -1196,7 +1196,7 @@
       "id": "SYN-0044",
       "name": "BluePeak Flexible Works 044",
       "country": "United States",
-      "region": "Southeast Asia",
+      "region": "North America",
       "categories": [
         "Corrugated packaging",
         "Flexible packaging"
@@ -1220,7 +1220,7 @@
       "id": "SYN-0045",
       "name": "Vertex Manufacturing 045",
       "country": "Indonesia",
-      "region": "Europe",
+      "region": "Southeast Asia",
       "categories": [
         "Industrial components",
         "Resins"
@@ -1244,7 +1244,7 @@
       "id": "SYN-0046",
       "name": "Pioneer Materials 046",
       "country": "Indonesia",
-      "region": "South Asia",
+      "region": "Southeast Asia",
       "categories": [
         "Labels",
         "Protective packaging"
@@ -1315,7 +1315,7 @@
       "id": "SYN-0049",
       "name": "Silverline Flexible Works 049",
       "country": "United States",
-      "region": "South Asia",
+      "region": "North America",
       "categories": [
         "Protective packaging"
       ],
@@ -1337,7 +1337,7 @@
       "id": "SYN-0050",
       "name": "Pioneer Manufacturing 050",
       "country": "Malaysia",
-      "region": "Europe",
+      "region": "Southeast Asia",
       "categories": [
         "Labels",
         "Protective packaging"
@@ -1360,7 +1360,7 @@
       "id": "SYN-0051",
       "name": "Silverline Solutions 051",
       "country": "Germany",
-      "region": "South Asia",
+      "region": "Europe",
       "categories": [
         "Industrial components"
       ],
@@ -1383,7 +1383,7 @@
       "id": "SYN-0052",
       "name": "Evergreen Industries 052",
       "country": "India",
-      "region": "Europe",
+      "region": "South Asia",
       "categories": [
         "Corrugated packaging",
         "Flexible packaging"
@@ -1431,7 +1431,7 @@
       "id": "SYN-0054",
       "name": "Evergreen Industries 054",
       "country": "Mexico",
-      "region": "South Asia",
+      "region": "North America",
       "categories": [
         "Flexible packaging",
         "Resins"
@@ -1454,7 +1454,7 @@
       "id": "SYN-0055",
       "name": "Pioneer Materials 055",
       "country": "Vietnam",
-      "region": "South Asia",
+      "region": "Southeast Asia",
       "categories": [
         "Flexible packaging",
         "Protective packaging"
@@ -1502,7 +1502,7 @@
       "id": "SYN-0057",
       "name": "Summit Flexible Works 057",
       "country": "Germany",
-      "region": "South Asia",
+      "region": "Europe",
       "categories": [
         "Labels",
         "Protective packaging"
@@ -1524,7 +1524,7 @@
       "id": "SYN-0058",
       "name": "Apex Manufacturing 058",
       "country": "India",
-      "region": "Europe",
+      "region": "South Asia",
       "categories": [
         "Flexible packaging"
       ],
@@ -1547,7 +1547,7 @@
       "id": "SYN-0059",
       "name": "Northstar Manufacturing 059",
       "country": "Poland",
-      "region": "Southeast Asia",
+      "region": "Europe",
       "categories": [
         "Labels",
         "Resins"
@@ -1570,7 +1570,7 @@
       "id": "SYN-0060",
       "name": "Cedar Flexible Works 060",
       "country": "Mexico",
-      "region": "Europe",
+      "region": "North America",
       "categories": [
         "Resins",
         "Protective packaging"
@@ -1594,7 +1594,7 @@
       "id": "SYN-0061",
       "name": "Cedar Packaging 061",
       "country": "Vietnam",
-      "region": "South Asia",
+      "region": "Southeast Asia",
       "categories": [
         "Resins",
         "Flexible packaging"
@@ -1618,7 +1618,7 @@
       "id": "SYN-0062",
       "name": "Northstar Manufacturing 062",
       "country": "Poland",
-      "region": "North America",
+      "region": "Europe",
       "categories": [
         "Industrial components",
         "Resins"
@@ -1641,7 +1641,7 @@
       "id": "SYN-0063",
       "name": "Vertex Solutions 063",
       "country": "United States",
-      "region": "South Asia",
+      "region": "North America",
       "categories": [
         "Labels"
       ],
@@ -1710,7 +1710,7 @@
       "id": "SYN-0066",
       "name": "Pioneer Packaging 066",
       "country": "Poland",
-      "region": "North America",
+      "region": "Europe",
       "categories": [
         "Labels",
         "Resins"
@@ -1733,7 +1733,7 @@
       "id": "SYN-0067",
       "name": "Vertex Solutions 067",
       "country": "Germany",
-      "region": "North America",
+      "region": "Europe",
       "categories": [
         "Corrugated packaging",
         "Labels"
@@ -1757,7 +1757,7 @@
       "id": "SYN-0068",
       "name": "Northstar Solutions 068",
       "country": "Türkiye",
-      "region": "Southeast Asia",
+      "region": "Europe",
       "categories": [
         "Flexible packaging",
         "Corrugated packaging"
@@ -1781,7 +1781,7 @@
       "id": "SYN-0069",
       "name": "Cedar Materials 069",
       "country": "Indonesia",
-      "region": "Europe",
+      "region": "Southeast Asia",
       "categories": [
         "Protective packaging"
       ],
@@ -1827,7 +1827,7 @@
       "id": "SYN-0071",
       "name": "Vertex Industries 071",
       "country": "Malaysia",
-      "region": "Europe",
+      "region": "Southeast Asia",
       "categories": [
         "Industrial components",
         "Protective packaging"
@@ -1850,7 +1850,7 @@
       "id": "SYN-0072",
       "name": "Summit Solutions 072",
       "country": "India",
-      "region": "Europe",
+      "region": "South Asia",
       "categories": [
         "Industrial components",
         "Labels"
@@ -1874,7 +1874,7 @@
       "id": "SYN-0073",
       "name": "Summit Manufacturing 073",
       "country": "India",
-      "region": "Southeast Asia",
+      "region": "South Asia",
       "categories": [
         "Resins",
         "Protective packaging"
@@ -1898,7 +1898,7 @@
       "id": "SYN-0074",
       "name": "Vertex Flexible Works 074",
       "country": "Poland",
-      "region": "South Asia",
+      "region": "Europe",
       "categories": [
         "Protective packaging",
         "Corrugated packaging"
@@ -1922,7 +1922,7 @@
       "id": "SYN-0075",
       "name": "Pioneer Manufacturing 075",
       "country": "Malaysia",
-      "region": "North America",
+      "region": "Southeast Asia",
       "categories": [
         "Industrial components",
         "Corrugated packaging"
@@ -1944,7 +1944,7 @@
       "id": "SYN-0076",
       "name": "Evergreen Flexible Works 076",
       "country": "Mexico",
-      "region": "Europe",
+      "region": "North America",
       "categories": [
         "Labels",
         "Flexible packaging"
@@ -1992,7 +1992,7 @@
       "id": "SYN-0078",
       "name": "Vertex Packaging 078",
       "country": "Mexico",
-      "region": "Europe",
+      "region": "North America",
       "categories": [
         "Corrugated packaging"
       ],
@@ -2015,7 +2015,7 @@
       "id": "SYN-0079",
       "name": "Cedar Solutions 079",
       "country": "India",
-      "region": "Southeast Asia",
+      "region": "South Asia",
       "categories": [
         "Corrugated packaging",
         "Labels"
@@ -2039,7 +2039,7 @@
       "id": "SYN-0080",
       "name": "Vertex Materials 080",
       "country": "Indonesia",
-      "region": "South Asia",
+      "region": "Southeast Asia",
       "categories": [
         "Flexible packaging",
         "Labels"
@@ -2063,7 +2063,7 @@
       "id": "SYN-0081",
       "name": "Apex Industries 081",
       "country": "Malaysia",
-      "region": "South Asia",
+      "region": "Southeast Asia",
       "categories": [
         "Corrugated packaging",
         "Labels"
@@ -2087,7 +2087,7 @@
       "id": "SYN-0082",
       "name": "Cedar Manufacturing 082",
       "country": "Malaysia",
-      "region": "South Asia",
+      "region": "Southeast Asia",
       "categories": [
         "Corrugated packaging"
       ],
@@ -2110,7 +2110,7 @@
       "id": "SYN-0083",
       "name": "Cedar Industries 083",
       "country": "Poland",
-      "region": "Southeast Asia",
+      "region": "Europe",
       "categories": [
         "Industrial components",
         "Resins"
@@ -2134,7 +2134,7 @@
       "id": "SYN-0084",
       "name": "Cedar Manufacturing 084",
       "country": "Thailand",
-      "region": "Europe",
+      "region": "Southeast Asia",
       "categories": [
         "Labels",
         "Corrugated packaging"
@@ -2158,7 +2158,7 @@
       "id": "SYN-0085",
       "name": "Summit Materials 085",
       "country": "United States",
-      "region": "South Asia",
+      "region": "North America",
       "categories": [
         "Corrugated packaging",
         "Protective packaging"
@@ -2182,7 +2182,7 @@
       "id": "SYN-0086",
       "name": "Evergreen Flexible Works 086",
       "country": "Vietnam",
-      "region": "South Asia",
+      "region": "Southeast Asia",
       "categories": [
         "Industrial components",
         "Labels"
@@ -2228,7 +2228,7 @@
       "id": "SYN-0088",
       "name": "BluePeak Packaging 088",
       "country": "Germany",
-      "region": "Southeast Asia",
+      "region": "Europe",
       "categories": [
         "Protective packaging",
         "Labels"
@@ -2251,7 +2251,7 @@
       "id": "SYN-0089",
       "name": "Cedar Solutions 089",
       "country": "Vietnam",
-      "region": "North America",
+      "region": "Southeast Asia",
       "categories": [
         "Flexible packaging",
         "Industrial components"
@@ -2275,7 +2275,7 @@
       "id": "SYN-0090",
       "name": "Northstar Flexible Works 090",
       "country": "Thailand",
-      "region": "Europe",
+      "region": "Southeast Asia",
       "categories": [
         "Protective packaging",
         "Industrial components"
@@ -2299,7 +2299,7 @@
       "id": "SYN-0091",
       "name": "Cedar Manufacturing 091",
       "country": "Malaysia",
-      "region": "South Asia",
+      "region": "Southeast Asia",
       "categories": [
         "Corrugated packaging"
       ],
@@ -2322,7 +2322,7 @@
       "id": "SYN-0092",
       "name": "Vertex Flexible Works 092",
       "country": "Germany",
-      "region": "South Asia",
+      "region": "Europe",
       "categories": [
         "Protective packaging",
         "Industrial components"
@@ -2345,7 +2345,7 @@
       "id": "SYN-0093",
       "name": "Evergreen Flexible Works 093",
       "country": "Mexico",
-      "region": "Europe",
+      "region": "North America",
       "categories": [
         "Resins",
         "Labels"
@@ -2369,7 +2369,7 @@
       "id": "SYN-0094",
       "name": "Evergreen Materials 094",
       "country": "Thailand",
-      "region": "South Asia",
+      "region": "Southeast Asia",
       "categories": [
         "Resins",
         "Flexible packaging"
@@ -2393,7 +2393,7 @@
       "id": "SYN-0095",
       "name": "Northstar Manufacturing 095",
       "country": "United States",
-      "region": "Southeast Asia",
+      "region": "North America",
       "categories": [
         "Corrugated packaging",
         "Resins"
@@ -2417,7 +2417,7 @@
       "id": "SYN-0096",
       "name": "Silverline Manufacturing 096",
       "country": "India",
-      "region": "North America",
+      "region": "South Asia",
       "categories": [
         "Resins",
         "Labels"
@@ -2440,7 +2440,7 @@
       "id": "SYN-0097",
       "name": "Cedar Materials 097",
       "country": "Mexico",
-      "region": "Europe",
+      "region": "North America",
       "categories": [
         "Resins",
         "Flexible packaging"
@@ -2464,7 +2464,7 @@
       "id": "SYN-0098",
       "name": "Evergreen Industries 098",
       "country": "Mexico",
-      "region": "South Asia",
+      "region": "North America",
       "categories": [
         "Flexible packaging",
         "Resins"
@@ -2511,7 +2511,7 @@
       "id": "SYN-0100",
       "name": "Apex Flexible Works 100",
       "country": "Vietnam",
-      "region": "Europe",
+      "region": "Southeast Asia",
       "categories": [
         "Labels",
         "Flexible packaging"
