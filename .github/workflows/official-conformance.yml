@@ -1,5 +1,6 @@
 name: Official Cognizant conformance
 
+# A push to this workflow file runs the official Stage 1 checker against the public Pages site.
 on:
   workflow_dispatch:
   push:
