@@ -10,7 +10,7 @@
       "Summarise governance events for supplier SYN-001."
     ]
   },
-  "llm_config": {"model_name": "alibaba/qwen3.8-flash"},
+  "llm_config": {"model_name": "google/gemini-3.5-flash-lite"},
   "max_steps": 4,
   "cruse": {"version": 1},
   "commondefs": {
