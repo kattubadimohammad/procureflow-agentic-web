@@ -56,3 +56,9 @@ test("RFQ analysis never mixes currencies and reports transparent commercial ter
  for(const group of result.currencyGroups){assert.ok(group.quotes.every(q=>DATASET.quotations.find(x=>x.id===q.quotationId)?.currency===group.currency));for(const q of group.quotes){assert.ok(Number.isFinite(q.leadTimeDays));assert.ok(Number.isFinite(q.paymentTermsDays));assert.equal(typeof q.freightIncluded,"boolean");}}
  assert.match(result.analysisNotes.join(" "),/no foreign-exchange conversion/i);
 });
+
+
+test("supplier regions match their countries",()=>{
+ const expected={India:"South Asia",Malaysia:"Southeast Asia",Thailand:"Southeast Asia",Indonesia:"Southeast Asia",Vietnam:"Southeast Asia","United States":"North America",Mexico:"North America",Germany:"Europe",Poland:"Europe","Türkiye":"Europe"};
+ for(const supplier of SUPPLIERS){assert.equal(supplier.region,expected[supplier.country],supplier.id+" has an inconsistent country-region mapping");}
+});
