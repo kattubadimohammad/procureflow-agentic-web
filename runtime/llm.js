@@ -90,6 +90,9 @@ export class LlmClient {
     const body = {
       model,
       messages,
+      // Keep browser BYOK requests affordable under small Otari spend caps.
+      // Tool-call arguments and concise procurement answers fit this bounded output.
+      max_tokens: 128,
       stream: true,
     };
     if (tools && tools.length) {
