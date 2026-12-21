@@ -3,11 +3,11 @@
     "description": "A browser-based procurement assistant for sourcing briefs, synthetic supplier screening, RFQ quotation analysis and governance summaries.",
     "sample_queries": [
       "What sourcing briefs are available?",
-      "Find synthetic suppliers suitable for flexible barrier packaging.",
-      "Screen five food-contact packaging suppliers against sourcing brief BRF-001 and return scores and evidence gaps.",
-      "Show RFQs for sourcing brief BRF-001.",
+      "Find suppliers with flexible barrier films.",
+      "Assess BRF-001 against SYN-0018 and explain the score and evidence gaps.",
       "Compare quotations for RFQ RFQ-001.",
-      "Summarise governance events for supplier SYN-001."
+      "Show RFQs for sourcing brief BRF-001.",
+      "Summarise the synthetic governance records and outstanding review counts."
     ]
   },
   "llm_config": {"model_name": "google/gemini-3.5-flash-lite"},
