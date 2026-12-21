@@ -3,8 +3,8 @@
     "description": "A browser-based procurement assistant for sourcing briefs, synthetic supplier screening, RFQ quotation analysis and governance summaries.",
     "sample_queries": [
       "What sourcing briefs are available?",
-      "Find synthetic suppliers suitable for flexible barrier films.",
-      "Screen the full synthetic supplier catalogue against sourcing brief BRF-001 and return the top five weighted-fit results with capability matches and evidence gaps.",
+      "Find suppliers with flexible barrier films.",
+      "Assess BRF-001 against SYN-0018 and explain the score and evidence gaps.",
       "Compare quotations for RFQ RFQ-001.",
       "Compare quotations for RFQ RFQ-001.",
       "Summarise the synthetic governance records and outstanding review counts."
