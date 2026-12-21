@@ -12,3 +12,4 @@
 .local-result-block ul{margin:0;padding-left:20px}
 .local-result-block li{margin:7px 0;line-height:1.45;overflow-wrap:anywhere}
 @media(max-width:760px){.local-assistant{padding:16px}.local-prompt-examples .secondary-button{flex:1 1 100%}}
+.assistant,.local-assistant,.assistant-panels>*,.local-assistant-form,#agent-app{min-width:0;max-width:100%}

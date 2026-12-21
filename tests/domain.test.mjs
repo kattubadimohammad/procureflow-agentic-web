@@ -62,3 +62,14 @@ test("supplier regions match their countries",()=>{
  const expected={India:"South Asia",Malaysia:"Southeast Asia",Thailand:"Southeast Asia",Indonesia:"Southeast Asia",Vietnam:"Southeast Asia","United States":"North America",Mexico:"North America",Germany:"Europe",Poland:"Europe","Türkiye":"Europe"};
  for(const supplier of SUPPLIERS){assert.equal(supplier.region,expected[supplier.country],supplier.id+" has an inconsistent country-region mapping");}
 });
+
+test("getRfqs filters accurately by briefId and preserves full list when omitted",()=>{
+ const all=getRfqs();
+ assert.equal(all.length,30);
+ assert.equal(getRfqs("   ").length,30);
+ const brf1=getRfqs("BRF-001");
+ assert.deepEqual(brf1.map(r=>r.id),["RFQ-001","RFQ-011","RFQ-021"]);
+ assert.ok(brf1.every(r=>r.briefId==="BRF-001"));
+ assert.deepEqual(getRfqs(" brf-001 ").map(r=>r.id),["RFQ-001","RFQ-011","RFQ-021"]);
+ assert.deepEqual(getRfqs("BRF-999"),[]);
+});

@@ -34,7 +34,7 @@ export function runLocalAssistantQuery(input) {
   const wantsEvidence = /\b(evidence|documents?|certification|audit)\b/.test(lower);
   const wantsSupplier = /\b(supplier|suppliers|vendor|vendors|search|find)\b/.test(lower) || supplierIds.length > 0;
   const wantsFit = /\b(assess|assessment|fit|score|screen)\b/.test(lower);
-  const wantsRfq = /\b(rfq|quotation|quotations|quote|quotes)\b/.test(lower) || rfqIds.length > 0;
+  const wantsRfq = /\b(rfqs?|quotations?|quotes?)\b/.test(lower) || rfqIds.length > 0;
   const wantsGovernance = /\b(governance|audit queue|control records)\b/.test(lower);
 
   if (wantsBriefs) {
@@ -106,10 +106,18 @@ export function runLocalAssistantQuery(input) {
   }
 
   if (wantsRfq) {
-    const rows = rfqIds.length ? rfqIds.flatMap(id => getRfqs().filter(item => item.id === id)) : getRfqs();
-    if (!rows.length) blocks.push(block("RFQ lookup", ["No matching RFQ was found."]));
-    else if (!rfqIds.length && !/\b(list|all|show)\b/.test(lower)) blocks.push(block("RFQ lookup", ["Specify an RFQ ID such as RFQ-001, or ask to list all RFQs."]));
-    else blocks.push(block("RFQ records", rows.map(item => `${item.id} — ${item.title} | Brief: ${item.briefId} | Status: ${item.status} | Quotations: ${item.quotationCount} | Currencies: ${item.currencies.join(", ")}`)));
+    const byRfq = rfqIds.length ? rfqIds.flatMap(id => getRfqs().filter(item => item.id === id)) : [];
+    const byBrief = !rfqIds.length && briefIds.length ? briefIds.flatMap(id => getRfqs(id)) : [];
+    const seenRfqIds = new Set();
+    const rows = (rfqIds.length ? byRfq : briefIds.length ? byBrief : getRfqs()).filter(item => {
+      if (seenRfqIds.has(item.id)) return false;
+      seenRfqIds.add(item.id);
+      return true;
+    });
+    const heading = !rfqIds.length && briefIds.length ? `RFQs for ${briefIds.join(", ")}` : "RFQ records";
+    if (!rows.length) blocks.push(block("RFQ lookup", [briefIds.length && !rfqIds.length ? `No matching RFQ was found for ${briefIds.join(", ")}.` : "No matching RFQ was found."]));
+    else if (!rfqIds.length && !briefIds.length && !/\b(list|all|show)\b/.test(lower)) blocks.push(block("RFQ lookup", ["Specify an RFQ ID such as RFQ-001, a sourcing brief ID such as BRF-001, or ask to list all RFQs."]));
+    else blocks.push(block(heading, rows.map(item => `${item.id} — ${item.title} | Brief: ${item.briefId} | Status: ${item.status} | Quotations: ${item.quotationCount} | Currencies: ${item.currencies.join(", ")}`)));
     if (/\b(analy[sz]e|analysis|compare)\b/.test(lower) && rfqIds.length) {
       for (const id of rfqIds) {
         const result = analyzeRfq(id);
@@ -140,6 +148,7 @@ export function runLocalAssistantQuery(input) {
       "Try: List all sourcing briefs and summarize BRF-001.",
       "Try: Search for SYN-0018 and retrieve its evidence.",
       "Try: Assess BRF-001 against SYN-0018.",
+      "Try: Show RFQs for sourcing brief BRF-001.",
       "Try: Analyze RFQ-001 quotations.",
       "Try: Show the governance summary."
     ]));
