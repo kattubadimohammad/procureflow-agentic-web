@@ -10,7 +10,7 @@ function hostOf(url) {
 }
 
 const GEMINI_HOST = "generativelanguage.googleapis.com";
-const GEMINI_FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"];
+const GEMINI_FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
 const DEFAULT_MAX_OUTPUT_TOKENS = 512;
 const DEFAULT_REQUEST_TIMEOUT_MS = 20_000;
 const MAX_TRANSIENT_ATTEMPTS = 3;

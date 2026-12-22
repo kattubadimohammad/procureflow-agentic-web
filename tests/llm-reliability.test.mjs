@@ -208,3 +208,71 @@ test("LlmClient honors caller abort immediately without retrying", async () => {
     globalThis.fetch = originalFetch;
   }
 });
+
+test("LlmClient falls back from default gemini-3.5-flash-lite to gemini-3.1-flash-lite on 503 and excludes gemini-2.5-flash-lite", async () => {
+  const originalFetch = globalThis.fetch;
+  const modelsTried = [];
+  globalThis.fetch = async (_url, init) => {
+    const body = JSON.parse(init.body);
+    modelsTried.push(body.model);
+    if (modelsTried.length === 1) {
+      return new Response(
+        JSON.stringify([{ error: { message: "This model is currently experiencing high demand." } }]),
+        { status: 503, headers: { "Content-Type": "application/json" } },
+      );
+    }
+    return sseResponse([
+      { delta: { content: "Found 3 synthetic RFQs (NOT_VERIFIED)." }, finish_reason: "stop" },
+    ], { model: "gemini-3.1-flash-lite" });
+  };
+  try {
+    const client = new LlmClient({ baseUrl: GEMINI_BASE, apiKey: "FAKE_KEY_FOR_UNIT_TEST", retryDelayMs: 0 });
+    const result = await client.chat({
+      model: "gemini-3.5-flash-lite",
+      messages: [{ role: "user", content: "Show RFQs for BRF-001" }],
+    });
+    assert.deepEqual(modelsTried, ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]);
+    assert.equal(result.model, "gemini-3.1-flash-lite");
+    assert.match(result.content, /NOT_VERIFIED/);
+
+    // Verify persistent 503 starting from default 3.5 stops after 3.1 (never calls gemini-2.5-flash-lite).
+    modelsTried.length = 0;
+    globalThis.fetch = async (_url, init) => {
+      modelsTried.push(JSON.parse(init.body).model);
+      return new Response("busy", { status: 503 });
+    };
+    await assert.rejects(
+      () => client.chat({ model: "gemini-3.5-flash-lite", messages: [{ role: "user", content: "hi" }] }),
+      (err) => err.status === 503,
+    );
+    assert.deepEqual(modelsTried, ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]);
+    assert.ok(!modelsTried.includes("gemini-2.5-flash-lite"));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("LlmClient cancels during retry backoff without dispatching fallback attempt", async () => {
+  const originalFetch = globalThis.fetch;
+  let attempts = 0;
+  const controller = new AbortController();
+  globalThis.fetch = async () => {
+    attempts += 1;
+    setTimeout(() => controller.abort(new DOMException("User cancelled", "AbortError")), 15);
+    return new Response("busy", { status: 503 });
+  };
+  try {
+    const client = new LlmClient({
+      baseUrl: GEMINI_BASE,
+      apiKey: "FAKE_KEY_FOR_UNIT_TEST",
+      retryDelayMs: 5000,
+    });
+    await assert.rejects(
+      () => client.chat({ model: "gemini-3.5-flash-lite", messages: [{ role: "user", content: "hi" }], signal: controller.signal }),
+      (err) => err?.name === "AbortError",
+    );
+    assert.equal(attempts, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
