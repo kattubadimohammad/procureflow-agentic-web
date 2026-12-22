@@ -9,6 +9,76 @@ function hostOf(url) {
   try { return new URL(url).host; } catch { return url || "?"; }
 }
 
+const GEMINI_HOST = "generativelanguage.googleapis.com";
+const GEMINI_FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"];
+const DEFAULT_MAX_OUTPUT_TOKENS = 512;
+const DEFAULT_REQUEST_TIMEOUT_MS = 20_000;
+const MAX_TRANSIENT_ATTEMPTS = 3;
+const BASE_RETRY_DELAY_MS = 600;
+
+function stripModelsPrefix(name) {
+  return String(name || "").trim().replace(/^models\//, "");
+}
+
+function modelCandidatesFor(baseUrl, requestedModel) {
+  const candidates = [requestedModel];
+  if (hostOf(baseUrl) === GEMINI_HOST) {
+    const seen = new Set([stripModelsPrefix(requestedModel)]);
+    for (const fallback of GEMINI_FALLBACK_MODELS) {
+      const bare = stripModelsPrefix(fallback);
+      if (!seen.has(bare)) {
+        seen.add(bare);
+        candidates.push(fallback);
+      }
+      if (candidates.length >= MAX_TRANSIENT_ATTEMPTS) break;
+    }
+  }
+  return candidates;
+}
+
+function waitAbortable(ms, signal) {
+  if (ms <= 0) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) { reject(signal.reason); return; }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(signal.reason);
+    };
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+function createAttemptSignal(parentSignal, timeoutMs) {
+  const controller = new AbortController();
+  let timedOut = false;
+  const onParentAbort = () => controller.abort(parentSignal.reason);
+  if (parentSignal) {
+    if (parentSignal.aborted) {
+      controller.abort(parentSignal.reason);
+    } else {
+      parentSignal.addEventListener("abort", onParentAbort, { once: true });
+    }
+  }
+  const timer = timeoutMs > 0
+    ? setTimeout(() => {
+      timedOut = true;
+      controller.abort(new DOMException(`Model request timed out after ${Math.round(timeoutMs / 1000)}s`, "TimeoutError"));
+    }, timeoutMs)
+    : null;
+  return {
+    signal: controller.signal,
+    didTimeout: () => timedOut,
+    cleanup() {
+      if (timer) clearTimeout(timer);
+      parentSignal?.removeEventListener("abort", onParentAbort);
+    },
+  };
+}
+
 export function isMockResponse(configuredMock, routeKind, model) {
   return !!configuredMock || routeKind === "mock" || /neuro-san-mock/.test(model || "");
 }
@@ -53,7 +123,7 @@ export function browserMockCompletion(messages = [], tools = []) {
 // Authorization.
 
 export class LlmClient {
-  constructor({ baseUrl, apiKey, trace, mock, publisherFunded }) {
+  constructor({ baseUrl, apiKey, trace, mock, publisherFunded, requestTimeoutMs = DEFAULT_REQUEST_TIMEOUT_MS, retryDelayMs = BASE_RETRY_DELAY_MS }) {
     this.baseUrl = (baseUrl || "").replace(/\/$/, "");
     this.trace = trace;
     this.mock = !!mock;
@@ -61,6 +131,8 @@ export class LlmClient {
     // never receives the visitor's.
     this.publisherFunded = !!publisherFunded;
     this.apiKey = this.publisherFunded ? "" : apiKey || "";
+    this.requestTimeoutMs = requestTimeoutMs;
+    this.retryDelayMs = retryDelayMs;
   }
 
   // messages: [{role, content, tool_calls?, tool_call_id?, name?}]
@@ -90,9 +162,9 @@ export class LlmClient {
     const body = {
       model,
       messages,
-      // Keep browser BYOK requests affordable under small Otari spend caps.
-      // Tool-call arguments and concise procurement answers fit this bounded output.
-      max_tokens: 128,
+      // Keep browser BYOK requests bounded while leaving enough room for
+      // concise procurement tables, tool calls and NOT_VERIFIED disclosures.
+      max_tokens: DEFAULT_MAX_OUTPUT_TOKENS,
       stream: true,
     };
     if (tools && tools.length) {
@@ -127,45 +199,99 @@ export class LlmClient {
       if (hostOf(this.baseUrl) === "api.anthropic.com") {
         headers["anthropic-dangerous-direct-browser-access"] = "true";
       }
-      const resp = await fetch(`${this.baseUrl}/chat/completions`, {
-        method: "POST",
-        headers,
-        body: JSON.stringify(body),
-        signal,
-      });
-      if (!resp.ok) {
-        const txt = await resp.text().catch(() => "");
-        // A publisher-funded router's plain-text refusal (its free allowance is used
-        // up, say) is written for the visitor, so show it as it is. The trace keeps the
-        // status, and an empty body falls back to the usual message.
-        if (this.publisherFunded && txt.trim() && (resp.headers.get("Content-Type") || "").startsWith("text/plain")) {
-          this.trace?.update(span, { httpStatus: resp.status });
-          throw new Error(txt.slice(0, 300));
-        }
-        // The visitor gets a short message that says what to do. The trace keeps the
-        // provider's reply, without the visitor's key if the provider repeats it.
-        const httpError = ProviderHttpError.fromReply(resp.status, txt, this.baseUrl, this.apiKey);
-        this.trace?.update(span, {
-          httpStatus: resp.status,
-          responseText: httpError.body,
-        });
-        throw httpError;
-      }
+      const candidates = modelCandidatesFor(this.baseUrl, model);
+      const triedModels = [];
+      let lastCapacityError = null;
+      let resp = null;
+      let usedModel = model;
+      let activeAttempt = null;
 
-      const routeKind = resp.headers.get("X-Nsdeploy-LLM-Route") || "";
-      const result = await this._readSse(resp, onContentDelta, span, signal);
-      const respMock = isMockResponse(this.mock, routeKind, result.model);
-      this.trace?.end(span, {
-        finishReason: result.finishReason,
-        contentChars: result.content.length,
-        toolCalls: result.toolCalls.map((t) => t.function.name),
-        usage: result.usage,
-        mock: respMock,
-        verifiedReal: !respMock && !!result.model,
-        respModel: result.model,
-        routeKind,
-      });
-      return result;
+      try {
+        for (let i = 0; i < candidates.length; i++) {
+          signal?.throwIfAborted?.();
+          const candidate = candidates[i];
+          usedModel = candidate;
+          triedModels.push(candidate);
+          activeAttempt?.cleanup();
+          activeAttempt = createAttemptSignal(signal, this.requestTimeoutMs);
+          try {
+            resp = await fetch(`${this.baseUrl}/chat/completions`, {
+              method: "POST",
+              headers,
+              body: JSON.stringify({ ...body, model: candidate }),
+              signal: activeAttempt.signal,
+            });
+          } catch (fetchErr) {
+            if (activeAttempt.didTimeout() && !signal?.aborted) {
+              throw new ProviderError(
+                `The AI provider at ${hostOf(this.baseUrl)} took too long to respond (${Math.round(this.requestTimeoutMs / 1000)}s limit). Try again, choose a lighter model (such as gemini-3.5-flash-lite) in ⚙ AI model settings, or use the offline Local procurement assistant.`,
+                fetchErr,
+              );
+            }
+            throw fetchErr;
+          }
+
+          if (resp.ok) break;
+
+          const txt = await resp.text().catch(() => "");
+          // A publisher-funded router's plain-text refusal (its free allowance is used
+          // up, say) is written for the visitor, so show it as it is. The trace keeps the
+          // status, and an empty body falls back to the usual message.
+          if (this.publisherFunded && txt.trim() && (resp.headers.get("Content-Type") || "").startsWith("text/plain")) {
+            this.trace?.update(span, { httpStatus: resp.status });
+            throw new Error(txt.slice(0, 300));
+          }
+          // The visitor gets a short message that says what to do. The trace keeps the
+          // provider's reply, without the visitor's key if the provider repeats it.
+          const httpError = ProviderHttpError.fromReply(resp.status, txt, this.baseUrl, this.apiKey);
+          this.trace?.update(span, {
+            httpStatus: resp.status,
+            responseText: httpError.body,
+            triedModels,
+          });
+          // Only fall back on transient capacity spikes (503). Never retry 400/401/403.
+          // If a fallback model is unavailable (404), surface the earlier 503 instead.
+          if (resp.status === 503 && i < candidates.length - 1) {
+            lastCapacityError = httpError;
+            await waitAbortable(this.retryDelayMs * (i + 1), signal);
+            continue;
+          }
+          if (resp.status === 404 && lastCapacityError) {
+            throw lastCapacityError;
+          }
+          throw httpError;
+        }
+
+        const routeKind = resp.headers.get("X-Nsdeploy-LLM-Route") || "";
+        let result;
+        try {
+          result = await this._readSse(resp, onContentDelta, span, activeAttempt?.signal || signal);
+        } catch (sseErr) {
+          if (activeAttempt?.didTimeout() && !signal?.aborted) {
+            throw new ProviderError(
+              `The AI provider at ${hostOf(this.baseUrl)} took too long to finish responding (${Math.round(this.requestTimeoutMs / 1000)}s limit). Try again, choose a lighter model in ⚙ AI model settings, or use the offline Local procurement assistant.`,
+              sseErr,
+            );
+          }
+          throw sseErr;
+        }
+        const respMock = isMockResponse(this.mock, routeKind, result.model);
+        this.trace?.end(span, {
+          finishReason: result.finishReason,
+          contentChars: result.content.length,
+          toolCalls: result.toolCalls.map((t) => t.function.name),
+          usage: result.usage,
+          mock: respMock,
+          verifiedReal: !respMock && !!result.model,
+          respModel: result.model || usedModel,
+          triedModels,
+          fallbackUsed: usedModel !== model,
+          routeKind,
+        });
+        return result;
+      } finally {
+        activeAttempt?.cleanup();
+      }
     } catch (err) {
       const friendlyError = ProviderError.friendly(err, this.baseUrl);
       // Trace a stopped call by why its signal stopped it, whatever error the client gave:

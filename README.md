@@ -72,6 +72,8 @@ npm run serve
 
 Open http://localhost:8080. To use the generative chat, configure a supported model connection in the runtime's AI model settings. Never commit API keys or paste them into public issues. Provider limits and charges depend on the selected provider and account.
 
+For Google AI Studio free-tier keys, the preset defaults to `gemini-3.5-flash-lite` (avoiding high-demand flagship models such as `models/gemini-3.8-flash`). On transient HTTP `503` capacity spikes, the browser client applies a 20-second per-attempt timeout (failing fast on hangs) and up to two bounded fallbacks across lighter Flash-Lite models (`gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, `gemini-2.5-flash-lite`). HTTP `401` indicates an invalid key, `429` indicates a rate or quota limit, and `503` indicates a temporary server-side capacity spike — the offline Local procurement assistant remains available at zero cost.
+
 Run `npm run data:generate` to regenerate the deterministic dataset. See [dataset documentation](src/data/README.md).
 
 ## Repository structure

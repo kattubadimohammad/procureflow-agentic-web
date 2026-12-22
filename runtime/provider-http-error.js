@@ -88,7 +88,10 @@ export class ProviderHttpError extends Error {
       return "did not accept the key";
     }
     if (status === 429) {
-      return "has reached its limit";
+      return "has reached its rate or quota limit";
+    }
+    if (status === 503) {
+      return "is temporarily overloaded due to high demand";
     }
     if (status >= 500) {
       return "is busy or unavailable";
@@ -107,13 +110,16 @@ export class ProviderHttpError extends Error {
       return "Check the key in ⚙ AI model settings.";
     }
     if (status === 403) {
-      return "Check the key and the model in ⚙ AI model settings.";
+      return "Check the key, billing allowance, and model in ⚙ AI model settings.";
     }
     if (status === 429) {
-      return "Wait a minute and try again, or choose another provider in ⚙ AI model settings.";
+      return "Your key is hitting a rate or quota limit. Wait a minute and try again, switch to a lighter model in ⚙ AI model settings, or use the offline Local procurement assistant.";
+    }
+    if (status === 503) {
+      return "Your API key was accepted — this is a temporary server-side capacity spike, not an invalid key. Try again shortly, select a lighter free-tier model (for example gemini-3.5-flash-lite or gemini-3.1-flash-lite) in ⚙ AI model settings, or use the offline Local procurement assistant.";
     }
     if (status >= 500) {
-      return "Try again in a moment.";
+      return "Try again in a moment, or use the offline Local procurement assistant.";
     }
     return "";
   }
