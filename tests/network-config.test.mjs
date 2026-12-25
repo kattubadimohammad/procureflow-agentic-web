@@ -44,3 +44,47 @@ test("two-agent network defines procurement_assistant delegating cleanly to comm
     assert.match(agent.instructions, /\{answer_rules\}/);
   }
 });
+
+test("specialist instructions reference exact registered tool names and no shortened aliases", async () => {
+  const { registerActions } = await import("../site-actions.js");
+  const registeredNames = [];
+  registerActions({ register: (def) => registeredNames.push(def.name) });
+  assert.equal(registeredNames.length, 8);
+
+  const network = JSON.parse(readFileSync(resolve(repoRoot, "procureflow_procurement.network.json"), "utf8"));
+  const hoconText = readFileSync(resolve(repoRoot, "procureflow_procurement.hocon"), "utf8");
+  const networkText = readFileSync(resolve(repoRoot, "procureflow_procurement.network.json"), "utf8");
+  const agents = network.tools.filter((t) => typeof t.instructions === "string");
+  const byName = Object.fromEntries(agents.map((a) => [a.name, a]));
+  const specialist = byName.commercial_governance_specialist;
+
+  // Every specialist tool must be a real registered action prefixed with website_.
+  const expectedSpecialist = ["website_get_rfqs", "website_analyze_rfq_quotations", "website_get_governance_summary"];
+  for (const toolName of expectedSpecialist) {
+    const rawName = toolName.replace(/^website_/, "");
+    assert.ok(registeredNames.includes(rawName), `Unregistered action: ${rawName}`);
+    assert.ok(specialist.tools.includes(toolName), `Missing from specialist.tools: ${toolName}`);
+    assert.ok(specialist.instructions.includes(toolName), `Missing exact name in specialist instructions: ${toolName}`);
+  }
+
+  // Every website_* token mentioned in either agent's instructions must exist in that agent's own tools[].
+  for (const agent of agents) {
+    const mentioned = [...new Set(agent.instructions.match(/\bwebsite_[a-z0-9_]+\b/g) || [])];
+    for (const token of mentioned) {
+      assert.ok(agent.tools.includes(token), `${agent.name} references unavailable/misspelled tool: ${token}`);
+    }
+  }
+
+  // Known hallucinated/shortened tool names must not appear anywhere in network config.
+  for (const forbidden of [
+    "website_governance_summary",
+    "website_rfqs",
+    "website_rfq_quotations",
+    "website_compare_quotations",
+  ]) {
+    assert.ok(!hoconText.includes(forbidden), `Forbidden tool alias in HOCON: ${forbidden}`);
+    assert.ok(!networkText.includes(forbidden), `Forbidden tool alias in network JSON: ${forbidden}`);
+  }
+  assert.doesNotMatch(hoconText, /\bwebsite_analyze_rfq\b(?!_quotations)/);
+  assert.doesNotMatch(networkText, /\bwebsite_analyze_rfq\b(?!_quotations)/);
+});
