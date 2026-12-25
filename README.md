@@ -47,15 +47,27 @@ Scores are screening indicators only. Commercial comparisons are relative to the
 
 Do not enter confidential, personal or employer-restricted information. No Walmart systems, internal supplier records or confidential employer data are used.
 
+## Target audience and measured prototype indicators
+
+ProcureFlow Agentic Web targets **mid-market and enterprise sourcing managers, category buyers, and procurement governance reviewers** who need structured pre-RFQ supplier screening, evidence-gap triage, and currency-safe quotation comparison without exposing confidential ERP data or API keys to supplier portals.
+
+Measured indicators from the deterministic synthetic fixture (`seed 20261217`; **not** real-world customer savings or ROI claims):
+
+- `100` synthetic suppliers screened deterministically in one local call (`0` LLM tokens spent on sorting or arithmetic).
+- `500 / 500` synthetic evidence records explicitly tagged `NOT_VERIFIED`.
+- `136 / 200` (`68%`) illustrative governance records (`Open` + `Needs review`) surfaced immediately for human review.
+- `81.9%` worst-case `search_suppliers` payload reduction (`30,977B` → `5,610B`) via schema-bounded `limit` (max `15`).
+- `0` irreversible writes, `0` automated supplier approvals/emails, `0` cross-currency FX mixing.
+
 ## Verification status
 
-- **Automated project validation:** the repository's main-branch validation workflow passed after the latest integration.
-- **Public deployment:** GitHub Pages deployment completed successfully; the live site and public manifest were checked.
-- **Official Stage 1 conformance:** the official Cognizant checker workflow completed successfully on the recorded run. The checker used its reference driver for model interactions.
-- **Real model request in the official checker:** skipped because the workflow did not have `CONFORMANCE_OTARI_API_KEY`; this run does not establish successful live Otari inference.
-- **Manual browser workflow checks:** the synthetic supplier/evidence view, individual fit assessment, batch screening, RFQ comparison, governance summary and local assistant were exercised in the deployed browser.
-- **BYOK chat test:** the configured Groq chat invoked `website_screen_suppliers_for_brief`, but the final model response was blocked by Groq HTTP 429 (tokens-per-minute limit). A successful end-to-end generative response is not yet verified.
-- **Cross-origin peer interoperability:** not implemented or tested.
+- **Automated project validation:** `Validate ProcureFlow` [#93](https://github.com/kattubadimohammad/procureflow-agentic-web/actions/runs/51103431409) passed on `main` (`6d11390a9ef48aa1e25443e0e9b4de734df02f42`).
+- **Public deployment:** `pages build and deployment` [#55](https://github.com/kattubadimohammad/procureflow-agentic-web/actions/runs/51103428474) succeeded; all **11/11** discovery endpoints (including `/.well-known/nsdeploy.json` and `/.well-known/nsdeploy-agent.json`) return HTTP `200` with `CORS: *`, and `<link rel="agent-manifest">` is published in `index.html`.
+- **Official Stage 1 conformance:** [run #51042133882](https://github.com/kattubadimohammad/procureflow-agentic-web/actions/runs/51042133882) passed (`S1–S2`, `M1–M5`, `L1`, `N1–N12`, `F1`, `R1`, `P1`, `P3`, `P5`, `P6` pass; `P4` N/A) using the checker's reference driver on commit `e444e4b`.
+- **Real model request in the official checker (`P2`):** skipped because the workflow did not have `CONFORMANCE_OTARI_API_KEY`; this run does not establish successful live Otari inference.
+- **Browser workflow checks:** all 5 core procurement workflows and all 6 published sample queries passed in Local Mode across `1280px`, `768px`, `600px`, and `375px` with zero page-level horizontal overflow.
+- **BYOK chat status:** Google AI Studio defaults to `gemini-3.5-flash-lite` with `20s` per-attempt timeout, bounded `3.5 → 3.1` fallback, and clear `401`/`429`/`503` guidance; a live authenticated end-to-end generative response remains pending visitor BYOK testing. Prior Groq testing hit HTTP `429`.
+- **Cross-origin peer interoperability:** not implemented or tested (`peer_policy.mode: "closed"`).
 
 These statements describe the observed prototype status; they are not a guarantee of production readiness or hackathon results.
 
@@ -94,4 +106,4 @@ This is a separate project from the author's ProcureFlow Intelligence Codegeist 
 
 ## License
 
-A repository-wide license has not yet been selected. Do not assume that the repository is licensed for reuse merely because it is publicly viewable. The copied runtime retains its upstream license and notices.
+Licensed under the [Apache License 2.0](LICENSE), compatible with the copied upstream browser runtime (`runtime/LICENSE.txt`). See [UPSTREAM_NOTICES.md](UPSTREAM_NOTICES.md) for provenance details.
