@@ -73,3 +73,14 @@ test("getRfqs filters accurately by briefId and preserves full list when omitted
  assert.deepEqual(getRfqs(" brf-001 ").map(r=>r.id),["RFQ-001","RFQ-011","RFQ-021"]);
  assert.deepEqual(getRfqs("BRF-999"),[]);
 });
+
+import { readFileSync } from "node:fs";
+test("dataset generator derives supplier region deterministically from country",()=>{
+ const src=readFileSync(new URL("../src/data/generate_dataset.mjs",import.meta.url),"utf8");
+ assert.match(src,/countryToRegion/);
+ assert.match(src,/region:countryToRegion\[country\]/);
+ assert.doesNotMatch(src,/region:pick\(regions\)/);
+ for(const country of ["India","Vietnam","Thailand","Malaysia","Indonesia","Germany","Poland","Türkiye","Mexico","United States"]){
+  assert.ok(src.includes(country),`Missing country mapping for ${country}`);
+ }
+});
